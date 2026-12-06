@@ -23,6 +23,7 @@ if sys.platform == "win32" and hasattr(sys.stdout, "reconfigure"):
 
 # =========================== CẤU HÌNH HUẤN LUYỆN ===========================
 BASE_DIR = Path(__file__).resolve().parent
+MODELS_DIR = BASE_DIR / "models"
 TRAIN_DIR = BASE_DIR / "dataset" / "train"
 VALID_DIR = BASE_DIR / "dataset" / "val"
 IMG_SIZE = (224, 224)
@@ -111,7 +112,8 @@ def train(model_choice="mobilenetv2", epochs=DEFAULT_EPOCHS, train_dataset=None,
         print(f"   {idx:>2}. {c}")
 
     # Mỗi mô hình giữ riêng thứ tự nhãn; API dùng manifest của mô hình tốt nhất.
-    with open(BASE_DIR / f"labels_{model_choice}.txt", "w", encoding="utf8") as f:
+    MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    with open(MODELS_DIR / f"labels_{model_choice}.txt", "w", encoding="utf8") as f:
         f.write("\n".join(class_names) + "\n")
 
     # Tối ưu hóa pipeline dữ liệu
@@ -149,7 +151,7 @@ def train(model_choice="mobilenetv2", epochs=DEFAULT_EPOCHS, train_dataset=None,
     model.summary()
 
     # ================= 5. CALLBACKS =================
-    checkpoint_name = BASE_DIR / f"best_{model_choice}.keras"
+    checkpoint_name = MODELS_DIR / f"best_{model_choice}.keras"
     callbacks = [
         EarlyStopping(
             monitor="val_loss",
@@ -226,8 +228,8 @@ def train(model_choice="mobilenetv2", epochs=DEFAULT_EPOCHS, train_dataset=None,
     except (OSError, json.JSONDecodeError):
         results = {}
     results[model_choice] = {
-        "model_file": checkpoint_name.name,
-        "labels_file": f"labels_{model_choice}.txt",
+        "model_file": checkpoint_name.relative_to(BASE_DIR).as_posix(),
+        "labels_file": (MODELS_DIR / f"labels_{model_choice}.txt").relative_to(BASE_DIR).as_posix(),
         "val_accuracy": float(best_val_accuracy),
         "metrics": metrics,
         "epochs_completed": len(history.history.get("accuracy", [])),
@@ -291,7 +293,8 @@ if __name__ == "__main__":
         str(VALID_DIR), image_size=IMG_SIZE, batch_size=BATCH_SIZE,
         label_mode="categorical", shuffle=False
     )
-    with open(BASE_DIR / "labels.txt", "w", encoding="utf8") as labels_file:
+    MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    with open(MODELS_DIR / "labels.txt", "w", encoding="utf8") as labels_file:
         labels_file.write("\n".join(shared_train.class_names) + "\n")
     for selected_model in selected_models:
         tf.keras.backend.clear_session()
@@ -302,8 +305,8 @@ if __name__ == "__main__":
         best_name = max(selected_models, key=lambda name: results[name]["metrics"]["macro_f1"])
         best_model_path = BASE_DIR / results[best_name]["model_file"]
         import shutil
-        shutil.copy2(best_model_path, BASE_DIR / "best_model.keras")
-        shutil.copy2(BASE_DIR / results[best_name]["labels_file"], BASE_DIR / "labels.txt")
+        shutil.copy2(best_model_path, MODELS_DIR / "best_model.keras")
+        shutil.copy2(BASE_DIR / results[best_name]["labels_file"], MODELS_DIR / "labels.txt")
         results["best_model"] = best_name
         (BASE_DIR / "model_results.json").write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"\nMô hình tốt nhất theo macro F1: {best_name} ({results[best_name]['metrics']['macro_f1']:.4f})")

@@ -28,9 +28,7 @@ const btnShowHeatmap = document.getElementById("btnShowHeatmap");
 
 // Khối so sánh 3 mô hình ở phía dưới ảnh
 const modelsComparisonBox = document.getElementById("modelsComparisonBox");
-const bestBadge = document.getElementById("bestBadge");
 const modelsList = document.getElementById("modelsList");
-const evaluationMetricNote = document.getElementById("evaluationMetricNote");
 
 let selectedFile = null;
 const apiUrl = "http://127.0.0.1:8000/predict";
@@ -179,13 +177,11 @@ predictBtn.addEventListener("click", async (e) => {
       });
     }
 
-    // Hiển thị phần dự đoán 3 mô hình ở phía dưới ảnh (Cột bên trái, xếp từ cao xuống thấp)
+    // Hiển thị độ chính xác của 3 mô hình, xếp từ cao xuống thấp
     if (data.models_comparison) {
       const mc = data.models_comparison;
-      bestBadge.textContent = `Tốt nhất: ${mc.best_model_name}`;
-      evaluationMetricNote.textContent = "Đánh giá trên tập validation; confidence bên phải là của ảnh hiện tại.";
       const sortedModels = [...mc.models].sort(
-        (a, b) => b.macro_f1 - a.macro_f1,
+        (a, b) => b.accuracy - a.accuracy,
       );
 
       modelsList.innerHTML = "";
@@ -193,8 +189,8 @@ predictBtn.addEventListener("click", async (e) => {
         const isBest = idx === 0;
         const isLast = idx === sortedModels.length - 1;
         const li = document.createElement("li");
-        li.className = `meta-item ${isLast ? "" : "mb-2"}`;
-        li.innerHTML = `<strong>${m.name}:</strong> Accuracy ${m.accuracy.toFixed(2)}% · Top-3 ${m.top3_accuracy.toFixed(2)}% · Macro P/R/F1 ${m.macro_precision.toFixed(2)}% / ${m.macro_recall.toFixed(2)}% / ${m.macro_f1.toFixed(2)}% ${isBest ? '<span class="text-gold fw-bold ms-1">(Macro F1 cao nhất)</span>' : ""}`;
+        li.className = `meta-item model-eval-item ${isBest ? "model-eval-best" : ""} ${isLast ? "" : "mb-2"}`;
+        li.innerHTML = `<strong>${m.name}</strong><span class="model-accuracy">Độ chính xác: ${m.accuracy.toFixed(2)}%${isBest ? ' · <strong class="text-gold">Cao nhất</strong>' : ""}</span>`;
         modelsList.appendChild(li);
       });
 

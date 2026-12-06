@@ -1,18 +1,16 @@
-# Python environments and caches
-backend/venv/
+﻿# Python environments and caches
+**/venv/
 **/__pycache__/
 *.py[cod]
 
-# Image datasets and uploaded files
+# Datasets and user uploads
 backend/dataset/
 backend/uploads/
 
-# Trained model artifacts
-backend/*.keras
-backend/model_results.json
+# Local prediction history and generated evaluation plots
+backend/history_fallback.json
 backend/evaluation_*.json
 backend/confusion_matrix_*.png
 backend/history_*.png
 
-# Local prediction history
-backend/history_fallback.json
+# Keep trained models in Git LFS (tracked separately)

@@ -51,9 +51,9 @@ def compute_gradcam_heatmap(img_array, model, pred_index=None):
                 # Đi qua các lớp sau backbone
                 x = bb_out
                 gap_layer = model.get_layer("global_average_pooling2d")
-                dense_layer = model.get_layer("dense")
+                classifier_layer = model.get_layer("festival_output")
                 x = gap_layer(x)
-                preds = dense_layer(x)
+                preds = classifier_layer(x)
 
                 if pred_index is None:
                     pred_index = tf.argmax(preds[0])

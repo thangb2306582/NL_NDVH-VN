@@ -5,6 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nhận Diện Văn Hóa Lễ Hội Việt Nam</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="img/favicon.png?v=1" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -14,8 +15,14 @@
 
   <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm border-bottom sticky-top">
     <div class="container">
-      <a class="navbar-brand fw-bold text-gold" href="#">Việt Nam Culture</a>
-      “Văn hóa là hồn cốt của dân tộc, nói lên bản sắc của dân tộc. Văn hóa còn thì dân tộc còn…”
+      <a class="navbar-brand fw-bold text-gold d-inline-flex align-items-center" href="#">
+        <img class="brand-logo me-2" src="img/favicon.png" alt="" aria-hidden="true" />
+        <span>Việt Nam Culture</span>
+      </a>
+      <div class="header-quote text-gold text-end">
+        <span>“Văn hóa là hồn cốt của dân tộc, nói lên bản sắc của dân tộc. Văn hóa còn thì dân tộc còn…”</span>
+        <span class="header-author">— Nguyễn Phú Trọng</span>
+      </div>
     </div>
 
   </nav>
@@ -74,11 +81,8 @@
             <!-- Kết quả dự đoán 3 mô hình ở phía dưới ảnh -->
             <div id="modelsComparisonBox" class="mt-4 pt-3 border-top border-warning-subtle d-none">
               <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-1">
-                <span class="fw-bold text-gold small">ĐÁNH GIÁ MÔ HÌNH TRÊN TẬP VALIDATION</span>
-                <span id="bestBadge" class="badge text-bg-warning text-dark rounded-pill fw-bold">Chưa có báo cáo</span>
+                <span class="fw-bold text-gold">Đánh giá mô hình</span>
               </div>
-              <p id="evaluationMetricNote" class="small text-muted mb-2">Macro F1-score dùng để chọn mô hình tốt nhất.
-              </p>
               <ul id="modelsList" class="list-unstyled mb-0"></ul>
             </div>
 
@@ -131,7 +135,7 @@
 
     <footer>
       <h5 class="text-md-center text-gold border-top border-warning pt-2 mt-5 fw-bold">
-        “ Giữ gìn bản sắc văn hóa – Lan tỏa giá trị truyền thống của Đồng Bằng Sông Cửu Long
+        “ Giữ gìn bản sắc văn hóa – Lan tỏa giá trị truyền thống của đồng bào, dân tộc Việt Nam
         bằng sức mạnh của Trí tuệ nhân tạo.”
       </h5>
     </footer>

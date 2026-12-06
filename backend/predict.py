@@ -14,8 +14,9 @@ keras.initializers.GlorotUniform.__init__ = lambda self, *args, **kwargs: _orig_
 
 # =============================== Load Model & Labels ============================
 BASE_DIR = os.path.dirname(__file__)
-MODEL_PATH = os.path.join(BASE_DIR, "best_model.keras")
-LABELS_PATH = os.path.join(BASE_DIR, "labels.txt")
+MODELS_DIR = os.path.join(BASE_DIR, "models")
+MODEL_PATH = os.path.join(MODELS_DIR, "best_model.keras")
+LABELS_PATH = os.path.join(MODELS_DIR, "labels.txt")
 
 # Load labels
 with open(LABELS_PATH, "r", encoding="utf8") as f:
@@ -30,15 +31,15 @@ except (OSError, json.JSONDecodeError):
     model_results = {}
 
 MODEL_SPECS = {
-    "mobilenetv2": ("MobileNetV2", "best_mobilenetv2.keras"),
-    "resnet50": ("ResNet50", "best_resnet50.keras"),
-    "efficientnetb0": ("EfficientNetB0", "best_efficientnetb0.keras"),
+    "mobilenetv2": ("MobileNetV2", "models/best_mobilenetv2.keras"),
+    "resnet50": ("ResNet50", "models/best_resnet50.keras"),
+    "efficientnetb0": ("EfficientNetB0", "models/best_efficientnetb0.keras"),
 }
 trained_models = {}
 for model_id, (model_name, default_file) in MODEL_SPECS.items():
     entry = model_results.get(model_id, {})
     path = os.path.join(BASE_DIR, entry.get("model_file", default_file))
-    labels_path = os.path.join(BASE_DIR, entry.get("labels_file", f"labels_{model_id}.txt"))
+    labels_path = os.path.join(BASE_DIR, entry.get("labels_file", f"models/labels_{model_id}.txt"))
     if not os.path.isfile(path) or not os.path.isfile(labels_path):
         continue
     try:
